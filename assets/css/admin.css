@@ -1,0 +1,53 @@
+/**
+ * AI Appointment Triage Assistant — admin.css
+ * Styles for the WP admin settings page.
+ */
+
+.ai-triage-admin h1 {
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+}
+
+.ai-triage-card {
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 1.5rem 2rem 0.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+}
+
+.ai-triage-card h2 {
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #1d4ed8;
+    border-bottom: 2px solid #eff6ff;
+    padding-bottom: 0.75rem;
+    margin-top: 0;
+}
+
+.ai-triage-admin .form-table th {
+    width: 200px;
+    font-weight: 600;
+}
+
+.ai-triage-admin .form-table td input[type="password"],
+.ai-triage-admin .form-table td input[type="email"],
+.ai-triage-admin .form-table td select {
+    min-width: 280px;
+}
+
+.ai-triage-admin textarea.large-text {
+    min-height: 200px;
+    font-family: monospace;
+    font-size: 0.875rem;
+    line-height: 1.6;
+}
+
+.ai-triage-admin .description {
+    color: #64748b;
+    font-size: 0.8rem;
+    margin-top: 4px;
+}

@@ -1,0 +1,365 @@
+/**
+ * AI Appointment Triage Assistant — public.css
+ * Responsive-first, BEM, Flexbox/Grid layout.
+ * No inline styles — all theming via CSS custom properties.
+ */
+
+/* ── Variables ─────────────────────────────────────────────────────── */
+:root {
+    --at-primary:        #1d4ed8;
+    --at-primary-dark:   #1e3a8a;
+    --at-primary-light:  #eff6ff;
+    --at-secondary:      #0891b2;
+    --at-success:        #059669;
+    --at-success-light:  #ecfdf5;
+    --at-error:          #dc2626;
+    --at-error-light:    #fef2f2;
+    --at-info:           #2563eb;
+    --at-info-light:     #eff6ff;
+    --at-text:           #1e293b;
+    --at-text-muted:     #64748b;
+    --at-border:         #e2e8f0;
+    --at-bg:             #f8faff;
+    --at-card-bg:        #ffffff;
+    --at-radius:         12px;
+    --at-radius-sm:      8px;
+    --at-shadow:         0 4px 24px rgba(30, 41, 59, 0.08);
+    --at-shadow-focus:   0 0 0 3px rgba(29, 78, 216, 0.25);
+    --at-transition:     0.2s ease;
+    --at-font:           -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* ── Wrapper ───────────────────────────────────────────────────────── */
+.ai-triage-wrap {
+    font-family: var(--at-font);
+    color: var(--at-text);
+    max-width: 640px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    box-sizing: border-box;
+}
+
+.ai-triage-wrap *,
+.ai-triage-wrap *::before,
+.ai-triage-wrap *::after {
+    box-sizing: inherit;
+}
+
+/* ── Step panels ───────────────────────────────────────────────────── */
+.ai-triage-step {
+    background: var(--at-card-bg);
+    border: 1px solid var(--at-border);
+    border-radius: var(--at-radius);
+    padding: 2rem;
+    box-shadow: var(--at-shadow);
+    animation: at-fade-in 0.3s var(--at-transition);
+}
+
+@keyframes at-fade-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Step header ───────────────────────────────────────────────────── */
+.ai-triage-step__header {
+    margin-bottom: 1.5rem;
+}
+
+.ai-triage-step__badge {
+    display: inline-block;
+    background: var(--at-primary-light);
+    color: var(--at-primary);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.65rem;
+    border-radius: 100px;
+    margin-bottom: 0.5rem;
+}
+
+.ai-triage-step__title {
+    margin: 0 0 0.35rem;
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--at-text);
+}
+
+.ai-triage-step__sub {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--at-text-muted);
+    line-height: 1.5;
+}
+
+/* ── Fields ────────────────────────────────────────────────────────── */
+.ai-triage-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin-bottom: 1.25rem;
+}
+
+.ai-triage-label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--at-text);
+}
+
+.ai-triage-required {
+    color: var(--at-error);
+    margin-left: 2px;
+}
+
+.ai-triage-optional {
+    font-weight: 400;
+    color: var(--at-text-muted);
+    margin-left: 4px;
+}
+
+.ai-triage-input,
+.ai-triage-textarea {
+    width: 100%;
+    padding: 0.625rem 0.875rem;
+    font-size: 0.9375rem;
+    font-family: var(--at-font);
+    color: var(--at-text);
+    background: var(--at-bg);
+    border: 1.5px solid var(--at-border);
+    border-radius: var(--at-radius-sm);
+    transition: border-color var(--at-transition), box-shadow var(--at-transition);
+    outline: none;
+    resize: vertical;
+}
+
+.ai-triage-input:focus,
+.ai-triage-textarea:focus {
+    border-color: var(--at-primary);
+    box-shadow: var(--at-shadow-focus);
+    background: #fff;
+}
+
+.ai-triage-input--locked {
+    background: var(--at-primary-light);
+    border-color: transparent;
+    color: var(--at-primary-dark);
+    font-weight: 600;
+    cursor: not-allowed;
+}
+
+.ai-triage-hint {
+    font-size: 0.78rem;
+    color: var(--at-text-muted);
+}
+
+/* ── Buttons ───────────────────────────────────────────────────────── */
+.ai-triage-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    font-family: var(--at-font);
+    border: none;
+    border-radius: var(--at-radius-sm);
+    padding: 0.75rem 1.5rem;
+    cursor: pointer;
+    transition: background var(--at-transition), transform var(--at-transition), opacity var(--at-transition);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.ai-triage-btn--primary {
+    background: var(--at-primary);
+    color: #fff;
+}
+
+.ai-triage-btn--primary:hover:not(:disabled) {
+    background: var(--at-primary-dark);
+    transform: translateY(-1px);
+}
+
+.ai-triage-btn--secondary {
+    background: var(--at-secondary);
+    color: #fff;
+    margin-top: 0.5rem;
+}
+
+.ai-triage-btn--secondary:hover:not(:disabled) {
+    filter: brightness(0.9);
+    transform: translateY(-1px);
+}
+
+.ai-triage-btn--ghost {
+    background: transparent;
+    color: var(--at-primary);
+    border: 1.5px solid var(--at-primary);
+}
+
+.ai-triage-btn--ghost:hover:not(:disabled) {
+    background: var(--at-primary-light);
+}
+
+.ai-triage-btn:disabled,
+.ai-triage-btn.is-loading {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.ai-triage-btn__icon {
+    font-style: normal;
+    font-size: 1rem;
+    line-height: 1;
+}
+
+/* ── Status messages ───────────────────────────────────────────────── */
+.ai-triage-status {
+    margin-top: 1rem;
+    padding: 0.75rem 1rem;
+    border-radius: var(--at-radius-sm);
+    font-size: 0.875rem;
+    font-weight: 500;
+    display: none;
+}
+
+.ai-triage-status--info {
+    background: var(--at-info-light);
+    color: var(--at-info);
+    display: block;
+}
+
+.ai-triage-status--error {
+    background: var(--at-error-light);
+    color: var(--at-error);
+    display: block;
+}
+
+.ai-triage-status--success {
+    background: var(--at-success-light);
+    color: var(--at-success);
+    display: block;
+}
+
+/* ── Result card ───────────────────────────────────────────────────── */
+.ai-triage-result-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    background: var(--at-primary-light);
+    border: 1.5px solid #bfdbfe;
+    border-radius: var(--at-radius);
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.25rem;
+}
+
+.ai-triage-result-card__icon {
+    font-size: 2rem;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.ai-triage-result-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.ai-triage-result-card__label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--at-primary);
+}
+
+.ai-triage-result-card__dept {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--at-primary-dark);
+    line-height: 1.25;
+}
+
+.ai-triage-result-card__reason {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--at-text-muted);
+    line-height: 1.55;
+}
+
+/* ── Success screen ────────────────────────────────────────────────── */
+.ai-triage-success {
+    text-align: center;
+    padding: 1.5rem 0;
+}
+
+.ai-triage-success__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 72px;
+    height: 72px;
+    background: var(--at-success-light);
+    border-radius: 50%;
+    font-size: 2rem;
+    color: var(--at-success);
+    margin-bottom: 1rem;
+}
+
+.ai-triage-success__title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0 0 0.5rem;
+}
+
+.ai-triage-success__msg {
+    color: var(--at-text-muted);
+    font-size: 0.9375rem;
+    max-width: 400px;
+    margin: 0 auto 1.5rem;
+    line-height: 1.6;
+}
+
+/* ── Form layout ───────────────────────────────────────────────────── */
+.ai-triage-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 1.25rem;
+}
+
+.ai-triage-form .ai-triage-field:nth-child(n+3) {
+    grid-column: span 1;
+}
+
+/* Full-width fields */
+.ai-triage-form .ai-triage-field:first-child,
+.ai-triage-form .ai-triage-field:last-of-type,
+.ai-triage-form .ai-triage-btn,
+.ai-triage-form .ai-triage-status {
+    grid-column: 1 / -1;
+}
+
+/* ── Responsive ────────────────────────────────────────────────────── */
+@media ( max-width: 540px ) {
+    .ai-triage-step {
+        padding: 1.25rem;
+    }
+
+    .ai-triage-form {
+        grid-template-columns: 1fr;
+    }
+
+    .ai-triage-form .ai-triage-field {
+        grid-column: 1;
+    }
+
+    .ai-triage-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .ai-triage-result-card {
+        flex-direction: column;
+    }
+}
